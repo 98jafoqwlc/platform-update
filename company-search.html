@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>取引先の会社名検索</title>
+</head>
+<body>
+  <h1>取引先を探す</h1>
+
+  <label for="company">会社名</label>
+  <input id="company" placeholder="会社名を入力">
+  <button onclick="search()">検索</button>
+
+  <h2>検索結果</h2>
+  <div id="results"></div>
+  <div id="detail"></div>
+
+  <script>
+    const companies = [
+      { name: "株式会社サンプル商事", history: "営業担当者が製品紹介を実施" },
+      { name: "サンプル物流株式会社", history: "顧客情報の共有方法について打ち合わせ" },
+      { name: "みらい架空株式会社", history: "新規導入に向けた相談" }
+    ];
+
+    function search() {
+      const keyword = document.getElementById("company").value.trim();
+      const results = document.getElementById("results");
+      const detail = document.getElementById("detail");
+      results.replaceChildren();
+      detail.replaceChildren();
+
+      if (!keyword) {
+        results.textContent = "会社名を入力してください。";
+        return;
+      }
+
+      const matches = companies.filter(company => company.name.includes(keyword));
+
+      if (matches.length === 0) {
+        results.textContent = "該当する取引先はありません。";
+        return;
+      }
+
+      matches.forEach(company => {
+        const button = document.createElement("button");
+        button.textContent = company.name;
+        button.onclick = () => {
+          detail.textContent = company.name + "｜過去の接点：" + company.history;
+        };
+        results.appendChild(button);
+      });
+    }
+  </script>
+</body>
+</html>
